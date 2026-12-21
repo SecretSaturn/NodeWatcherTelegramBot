@@ -13,7 +13,17 @@ import threading
 def read_urls(file_path):
     with open(file_path, 'r') as file:
         lines = file.readlines()
-    return ["http://" + line.strip() + "/status?" for line in lines]
+    urls = []
+    for line in lines:
+        line = line.strip()
+        if not line:
+            continue
+        if not line.startswith("http://") and not line.startswith("https://"):
+            line = "http://" + line
+        if not line.endswith("/status?"):
+            line = line.rstrip("/") + "/status?"
+        urls.append(line)
+    return urls
 
 
 # Load configuration from .env file
